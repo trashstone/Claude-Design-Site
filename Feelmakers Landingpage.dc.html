@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #161310; }
+    ::selection { background: #cda86a; color: #161310; }
+    a { color: #cda86a; text-decoration: none; }
+    a:hover { color: #e3c48c; }
+    input, textarea { font-family: 'Manrope', sans-serif; }
+    input::placeholder, textarea::placeholder { color: #7a7166; }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</helmet>
+
+<div style="background:#161310; color:#f5f1ea; font-family:'Manrope',sans-serif; width:100%; overflow-x:hidden;">
+
+  <!-- NAV -->
+  <div style="position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:22px 64px; background:rgba(22,19,16,0.82); backdrop-filter:blur(14px); border-bottom:1px solid #2b2620;">
+    <div style="font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:700; letter-spacing:-0.01em;">Feelmakers</div>
+    <div style="display:flex; align-items:center; gap:36px;">
+      <a href="#leistungen" style="color:#d8d2c6; font-size:15px; font-weight:500;" style-hover="color:#cda86a;">Leistungen</a>
+      <a href="#referenzen" style="color:#d8d2c6; font-size:15px; font-weight:500;" style-hover="color:#cda86a;">Referenzen</a>
+      <a href="#ueber-uns" style="color:#d8d2c6; font-size:15px; font-weight:500;" style-hover="color:#cda86a;">Über uns</a>
+      <sc-if value="{{ showPricing }}">
+        <a href="#preise" style="color:#d8d2c6; font-size:15px; font-weight:500;" style-hover="color:#cda86a;">Preise</a>
+      </sc-if>
+      <a href="#faq" style="color:#d8d2c6; font-size:15px; font-weight:500;" style-hover="color:#cda86a;">FAQ</a>
+    </div>
+    <a href="#kontakt" style="background:#cda86a; color:#161310; padding:11px 22px; border-radius:100px; font-size:14px; font-weight:700;" style-hover="background:#e3c48c;">{{ ctaLabel }}</a>
+  </div>
+
+  <!-- HERO centered -->
+  <sc-if value="{{ isHeroCentered }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative; padding:140px 64px 120px; display:flex; flex-direction:column; align-items:center; text-align:center; overflow:hidden;">
+      <div style="position:absolute; top:-200px; left:50%; transform:translateX(-50%); width:900px; height:600px; background:radial-gradient(circle, rgba(205,168,106,0.16) 0%, rgba(205,168,106,0) 70%); pointer-events:none;"></div>
+      <div data-anim="up" style="position:relative; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid #3a332b; border-radius:100px; font-size:13px; color:#cda86a; font-weight:600; letter-spacing:0.02em; margin-bottom:32px;">
+        <span style="width:6px; height:6px; border-radius:50%; background:#cda86a;"></span>
+        Digitalagentur für KMU
+      </div>
+      <h1 data-anim="up" style="position:relative; font-family:'Bricolage Grotesque',sans-serif; font-size:76px; line-height:1.02; letter-spacing:-0.03em; font-weight:700; max-width:920px; margin:0 0 28px; text-wrap:pretty;">
+        Websites und KI-Automationen, die sich anfühlen wie Zukunft.
+      </h1>
+      <p data-anim="up" style="position:relative; font-size:19px; line-height:1.6; color:#a89f92; max-width:600px; margin:0 0 44px; text-wrap:pretty;">
+        Wir bauen digitale Auftritte und smarte Automationen für kleine und mittlere Unternehmen — durchdacht, hochwertig, ohne Agentur-Bürokratie.
+      </p>
+      <div data-anim="up" style="position:relative; display:flex; align-items:center; gap:16px; margin-bottom:80px;">
+        <a href="#kontakt" style="background:#cda86a; color:#161310; padding:16px 32px; border-radius:100px; font-size:16px; font-weight:700;" style-hover="background:#e3c48c;">{{ ctaLabel }}</a>
+        <a href="#referenzen" style="border:1px solid #3a332b; color:#f5f1ea; padding:16px 32px; border-radius:100px; font-size:16px; font-weight:600;" style-hover="border-color:#cda86a; color:#cda86a;">Referenzen ansehen</a>
+      </div>
+      <div data-anim="media" style="position:relative; width:100%; max-width:1100px; height:560px; border-radius:20px; border:1px solid #2b2620; overflow:hidden; box-shadow:0 60px 120px -40px rgba(0,0,0,0.6);">
+        <video data-parallax="1" src="assets/hero-velocity.mp4" poster="assets/hero.png" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- HERO split -->
+  <sc-if value="{{ isHeroSplit }}">
+    <div style="padding:140px 64px 100px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
+      <div>
+        <div data-anim="up" style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid #3a332b; border-radius:100px; font-size:13px; color:#cda86a; font-weight:600; margin-bottom:32px;">
+          <span style="width:6px; height:6px; border-radius:50%; background:#cda86a;"></span>
+          Digitalagentur für KMU
+        </div>
+        <h1 data-anim="up" style="font-family:'Bricolage Grotesque',sans-serif; font-size:62px; line-height:1.05; letter-spacing:-0.03em; font-weight:700; margin:0 0 24px; text-wrap:pretty;">
+          Websites und KI-Automationen, die sich anfühlen wie Zukunft.
+        </h1>
+        <p data-anim="up" style="font-size:18px; line-height:1.6; color:#a89f92; max-width:480px; margin:0 0 40px; text-wrap:pretty;">
+          Wir bauen digitale Auftritte und smarte Automationen für kleine und mittlere Unternehmen — durchdacht, hochwertig, ohne Agentur-Bürokratie.
+        </p>
+        <div data-anim="up" style="display:flex; align-items:center; gap:16px;">
+          <a href="#kontakt" style="background:#cda86a; color:#161310; padding:16px 32px; border-radius:100px; font-size:16px; font-weight:700;" style-hover="background:#e3c48c;">{{ ctaLabel }}</a>
+          <a href="#referenzen" style="border:1px solid #3a332b; color:#f5f1ea; padding:16px 32px; border-radius:100px; font-size:16px; font-weight:600;" style-hover="border-color:#cda86a; color:#cda86a;">Referenzen ansehen</a>
+        </div>
+      </div>
+      <div data-anim="media" style="width:100%; height:560px; border-radius:20px; border:1px solid #2b2620; overflow:hidden; box-shadow:0 60px 120px -40px rgba(0,0,0,0.6);">
+        <video data-parallax="1" src="assets/hero-velocity.mp4" poster="assets/hero.png" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- LEISTUNGEN -->
+  <div id="leistungen" style="padding:140px 64px; border-top:1px solid #2b2620;">
+    <div data-anim-group="1" style="max-width:640px; margin:0 auto 72px; text-align:center;">
+      <div style="font-size:14px; font-weight:700; color:#cda86a; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px;">Leistungen</div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-size:44px; line-height:1.1; letter-spacing:-0.02em; font-weight:700; margin:0; text-wrap:pretty;">Zwei Disziplinen. Ein Ziel: Wachstum ohne Mehraufwand.</h2>
+    </div>
+    <div data-anim-group="1" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:#2b2620; border:1px solid #2b2620; border-radius:20px; overflow:hidden;">
+      <sc-for list="{{ leistungen }}" as="item" hint-placeholder-count="3">
+        <div style="background:#1c1815; padding:44px 36px;">
+          <div style="width:48px; height:48px; border-radius:12px; background:rgba(205,168,106,0.12); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:28px;">{{ item.icon }}</div>
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif; font-size:21px; font-weight:600; margin:0 0 12px; letter-spacing:-0.01em;">{{ item.title }}</h3>
+          <p style="font-size:15px; line-height:1.65; color:#a89f92; margin:0; text-wrap:pretty;">{{ item.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- REFERENZEN -->
+  <div id="referenzen" style="padding:140px 64px; background:#1c1815; border-top:1px solid #2b2620;">
+    <div data-anim-group="1" style="max-width:640px; margin:0 auto 72px; text-align:center;">
+      <div style="font-size:14px; font-weight:700; color:#cda86a; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px;">Referenzen</div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-size:44px; line-height:1.1; letter-spacing:-0.02em; font-weight:700; margin:0; text-wrap:pretty;">Ergebnisse, die für sich sprechen.</h2>
+    </div>
+    <div data-anim-group="1" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; max-width:1300px; margin:0 auto;">
+      <div style="background:#161310; border:1px solid #2b2620; border-radius:18px; overflow:hidden;">
+        <div style="width:100%; height:220px;">
+          <img data-parallax="1" src="assets/case-schreinerei.png" alt="Schreinerei Vogt" style="width:100%; height:100%; object-fit:cover; display:block;" />
+        </div>
+        <div style="padding:28px;">
+          <div style="font-size:13px; color:#a89f92; margin-bottom:8px;">Handwerk</div>
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:600; margin:0 0 14px;">Schreinerei Vogt</h3>
+          <div style="display:flex; align-items:baseline; gap:8px;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif; font-size:28px; font-weight:700; color:#cda86a;">+64%</span>
+            <span style="font-size:14px; color:#a89f92;">mehr Anfragen</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:#161310; border:1px solid #2b2620; border-radius:18px; overflow:hidden;">
+        <div style="width:100%; height:220px;">
+          <img data-parallax="1" src="assets/case-praxis.png" alt="Praxis Lindenhof" style="width:100%; height:100%; object-fit:cover; display:block;" />
+        </div>
+        <div style="padding:28px;">
+          <div style="font-size:13px; color:#a89f92; margin-bottom:8px;">Gesundheit</div>
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:600; margin:0 0 14px;">Praxis Lindenhof</h3>
+          <div style="display:flex; align-items:baseline; gap:8px;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif; font-size:28px; font-weight:700; color:#cda86a;">&minus;12h</span>
+            <span style="font-size:14px; color:#a89f92;">Verwaltung pro Woche</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:#161310; border:1px solid #2b2620; border-radius:18px; overflow:hidden;">
+        <div style="width:100%; height:220px;">
+          <img data-parallax="1" src="assets/case-restaurant.png" alt="Ristorante Corso" style="width:100%; height:100%; object-fit:cover; display:block;" />
+        </div>
+        <div style="padding:28px;">
+          <div style="font-size:13px; color:#a89f92; margin-bottom:8px;">Gastronomie</div>
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif; font-size:19px; font-weight:600; margin:0 0 14px;">Ristorante Corso</h3>
+          <div style="display:flex; align-items:baseline; gap:8px;">
+            <span style="font-family:'Bricolage Grotesque',sans-serif; font-size:28px; font-weight:700; color:#cda86a;">+38%</span>
+            <span style="font-size:14px; color:#a89f92;">Online-Reservierungen</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÜBER UNS -->
+  <div id="ueber-uns" style="padding:140px 64px; border-top:1px solid #2b2620;">
+    <div style="display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:center; max-width:1300px; margin:0 auto;">
+      <div data-anim="media" style="width:100%; height:480px; border-radius:20px; overflow:hidden; border:1px solid #2b2620;">
+        <img data-parallax="1" src="assets/studio.png" alt="Feelmakers Studio" style="width:100%; height:100%; object-fit:cover; display:block;" />
+      </div>
+      <div data-anim-group="1">
+        <div style="font-size:14px; font-weight:700; color:#cda86a; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px;">Über uns</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-size:38px; line-height:1.15; letter-spacing:-0.02em; font-weight:700; margin:0 0 24px; text-wrap:pretty;">Wir sind Feelmakers — ein kleines Team mit Handwerksanspruch.</h2>
+        <p style="font-size:16px; line-height:1.75; color:#a89f92; margin:0 0 20px; text-wrap:pretty;">Entstanden aus der Überzeugung, dass gute Digitalarbeit nicht nur großen Marken vorbehalten sein sollte. Wir kombinieren sauberes Design mit technischer Tiefe — jede Website, jede Automation wird so gebaut, als wäre es unser eigenes Unternehmen.</p>
+        <p style="font-size:16px; line-height:1.75; color:#a89f92; margin:0 0 36px; text-wrap:pretty;">Kein Projekt verlässt unser Studio, ohne dass wir selbst stolz darauf wären.</p>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; padding-top:32px; border-top:1px solid #2b2620;">
+          <sc-for list="{{ stats }}" as="item" hint-placeholder-count="3">
+            <div>
+              <div style="font-family:'Bricolage Grotesque',sans-serif; font-size:30px; font-weight:700; color:#f5f1ea;">{{ item.value }}</div>
+              <div style="font-size:13px; color:#a89f92; margin-top:4px;">{{ item.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div style="padding:140px 64px; background:#1c1815; border-top:1px solid #2b2620;">
+    <div data-anim-group="1" style="max-width:640px; margin:0 auto 72px; text-align:center;">
+      <div style="font-size:14px; font-weight:700; color:#cda86a; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px;">Stimmen unserer Kunden</div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-size:44px; line-height:1.1; letter-spacing:-0.02em; font-weight:700; margin:0; text-wrap:pretty;">Vertrauen, das wächst.</h2>
+    </div>
+    <div data-anim-group="1" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; max-width:1300px; margin:0 auto;">
+      <div style="background:#161310; border:1px solid #2b2620; border-radius:18px; padding:36px; display:flex; flex-direction:column;">
+        <div style="font-size:24px; color:#cda86a; margin-bottom:20px; line-height:1;">&ldquo;</div>
+        <p style="font-size:16px; line-height:1.7; color:#e5ddcf; margin:0 0 28px; flex:1; text-wrap:pretty;">Feelmakers hat unsere Website nicht nur schöner gemacht, sondern messbar mehr Anfragen gebracht. Die Zusammenarbeit war unkompliziert von Anfang bis Ende.</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:44px; height:44px; border-radius:50%; overflow:hidden; flex-shrink:0;">
+            <img src="assets/avatar-1.png" alt="Markus Vogt" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:600; color:#f5f1ea;">Markus Vogt</div>
+            <div style="font-size:13px; color:#a89f92;">Inhaber, Schreinerei Vogt</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#161310; border:1px solid #2b2620; border-radius:18px; padding:36px; display:flex; flex-direction:column;">
+        <div style="font-size:24px; color:#cda86a; margin-bottom:20px; line-height:1;">&ldquo;</div>
+        <p style="font-size:16px; line-height:1.7; color:#e5ddcf; margin:0 0 28px; flex:1; text-wrap:pretty;">Die Automation für unsere Terminverwaltung spart uns jede Woche einen ganzen Tag. Genau das haben wir gesucht.</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:44px; height:44px; border-radius:50%; overflow:hidden; flex-shrink:0;">
+            <img src="assets/avatar-2.png" alt="Dr. Sarah Lindner" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:600; color:#f5f1ea;">Dr. Sarah Lindner</div>
+            <div style="font-size:13px; color:#a89f92;">Praxisleitung, Lindenhof</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#161310; border:1px solid #2b2620; border-radius:18px; padding:36px; display:flex; flex-direction:column;">
+        <div style="font-size:24px; color:#cda86a; margin-bottom:20px; line-height:1;">&ldquo;</div>
+        <p style="font-size:16px; line-height:1.7; color:#e5ddcf; margin:0 0 28px; flex:1; text-wrap:pretty;">Endlich eine Agentur, die versteht, was ein kleines Unternehmen wirklich braucht — kein Schnickschnack, nur Ergebnisse.</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:44px; height:44px; border-radius:50%; overflow:hidden; flex-shrink:0;">
+            <img src="assets/avatar-3.png" alt="Elena Corso" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:600; color:#f5f1ea;">Elena Corso</div>
+            <div style="font-size:13px; color:#a89f92;">Geschäftsführerin, Ristorante Corso</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREISE -->
+  <sc-if value="{{ showPricing }}" hint-placeholder-val="{{ true }}">
+    <div id="preise" style="padding:140px 64px; border-top:1px solid #2b2620;">
+      <div data-anim-group="1" style="max-width:640px; margin:0 auto 72px; text-align:center;">
+        <div style="font-size:14px; font-weight:700; color:#cda86a; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px;">Preise</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-size:44px; line-height:1.1; letter-spacing:-0.02em; font-weight:700; margin:0 0 16px; text-wrap:pretty;">Transparente Pakete, kein Kleingedrucktes.</h2>
+        <p style="font-size:16px; color:#a89f92; margin:0;">Alle Preise verstehen sich als Richtwert — den genauen Umfang klären wir im Erstgespräch.</p>
+      </div>
+      <div data-anim-group="1" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; max-width:1200px; margin:0 auto;">
+        <sc-for list="{{ pricingTiers }}" as="item" hint-placeholder-count="3">
+          <div style="background:{{ item.bg }}; border:1px solid {{ item.border }}; border-radius:20px; padding:40px 32px; display:flex; flex-direction:column;">
+            <sc-if value="{{ item.featured }}">
+              <div style="align-self:flex-start; background:#cda86a; color:#161310; font-size:12px; font-weight:700; padding:5px 12px; border-radius:100px; margin-bottom:20px;">Beliebt</div>
+            </sc-if>
+            <h3 style="font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:600; margin:0 0 8px;">{{ item.name }}</h3>
+            <p style="font-size:14px; color:#a89f92; margin:0 0 24px; min-height:40px; text-wrap:pretty;">{{ item.desc }}</p>
+            <div style="display:flex; align-items:baseline; gap:6px; margin-bottom:28px;">
+              <span style="font-family:'Bricolage Grotesque',sans-serif; font-size:36px; font-weight:700;">{{ item.price }}</span>
+              <span style="font-size:14px; color:#a89f92;">{{ item.priceNote }}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px; flex:1;">
+              <sc-for list="{{ item.features }}" as="feat" hint-placeholder-count="4">
+                <div style="display:flex; align-items:flex-start; gap:10px; font-size:14px; color:#d8d2c6;">
+                  <span style="color:#cda86a; margin-top:1px;">✓</span>
+                  <span>{{ feat }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <a href="#kontakt" style="text-align:center; background:{{ item.ctaBg }}; color:{{ item.ctaColor }}; border:1px solid {{ item.ctaBorder }}; padding:14px; border-radius:100px; font-size:15px; font-weight:700;">{{ ctaLabel }}</a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- FAQ -->
+  <div id="faq" style="padding:140px 64px; background:#1c1815; border-top:1px solid #2b2620;">
+    <div style="max-width:720px; margin:0 auto;">
+      <div data-anim-group="1" style="text-align:center; margin-bottom:64px;">
+        <div style="font-size:14px; font-weight:700; color:#cda86a; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px;">FAQ</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-size:44px; line-height:1.1; letter-spacing:-0.02em; font-weight:700; margin:0; text-wrap:pretty;">Häufige Fragen.</h2>
+      </div>
+      <div data-anim-group="1" style="display:flex; flex-direction:column; gap:1px; background:#2b2620; border:1px solid #2b2620; border-radius:16px; overflow:hidden;">
+        <sc-for list="{{ faqItems }}" as="item" hint-placeholder-count="5">
+          <div style="background:#161310;">
+            <div onClick="{{ item.toggle }}" style="display:flex; align-items:center; justify-content:space-between; padding:24px 28px; cursor:pointer;">
+              <div style="font-size:16px; font-weight:600; color:#f5f1ea;">{{ item.question }}</div>
+              <div style="font-size:20px; color:#cda86a; flex-shrink:0; margin-left:16px;">{{ item.marker }}</div>
+            </div>
+            <sc-if value="{{ item.isOpen }}">
+              <div style="padding:0 28px 26px; font-size:15px; line-height:1.7; color:#a89f92; text-wrap:pretty;">{{ item.answer }}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTAKT -->
+  <div id="kontakt" style="padding:140px 64px; border-top:1px solid #2b2620; position:relative; overflow:hidden;">
+    <div style="position:absolute; bottom:-200px; left:50%; transform:translateX(-50%); width:900px; height:500px; background:radial-gradient(circle, rgba(205,168,106,0.14) 0%, rgba(205,168,106,0) 70%); pointer-events:none;"></div>
+    <div style="position:relative; display:grid; grid-template-columns:1fr 1fr; gap:80px; max-width:1200px; margin:0 auto;">
+      <div data-anim-group="1">
+        <div style="font-size:14px; font-weight:700; color:#cda86a; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px;">Kontakt</div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif; font-size:44px; line-height:1.1; letter-spacing:-0.02em; font-weight:700; margin:0 0 24px; text-wrap:pretty;">Lass uns über dein Projekt sprechen.</h2>
+        <p style="font-size:16px; line-height:1.7; color:#a89f92; margin:0 0 40px; max-width:420px; text-wrap:pretty;">Buch dir 30 Minuten für ein unverbindliches Erstgespräch. Wir hören zu, stellen Fragen und sagen dir ehrlich, ob und wie wir helfen können.</p>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:40px; height:40px; border-radius:10px; background:rgba(205,168,106,0.12); display:flex; align-items:center; justify-content:center;">✉</div>
+            <span style="font-size:15px; color:#d8d2c6;">hallo@feelmakers.de</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:40px; height:40px; border-radius:10px; background:rgba(205,168,106,0.12); display:flex; align-items:center; justify-content:center;">↻</div>
+            <span style="font-size:15px; color:#d8d2c6;">Antwort innerhalb von 24 Stunden</span>
+          </div>
+        </div>
+      </div>
+      <form data-anim="media" onSubmit="{{ handleSubmit }}" style="background:#1c1815; border:1px solid #2b2620; border-radius:20px; padding:40px; display:flex; flex-direction:column; gap:18px;">
+        <sc-if value="{{ formSubmitted }}">
+          <div style="text-align:center; padding:60px 0;">
+            <div style="font-size:40px; margin-bottom:16px;">✓</div>
+            <div style="font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:600; margin-bottom:10px;">Danke für deine Anfrage!</div>
+            <div style="font-size:15px; color:#a89f92;">Wir melden uns innerhalb von 24 Stunden.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ formNotSubmitted }}">
+          <div>
+            <label style="font-size:13px; font-weight:600; color:#d8d2c6; display:block; margin-bottom:8px;">Name</label>
+            <input type="text" placeholder="Dein Name" required="{{ true }}" style="width:100%; box-sizing:border-box; background:#161310; border:1px solid #2b2620; border-radius:10px; padding:13px 16px; color:#f5f1ea; font-size:15px; outline:none;" style-focus="border-color:#cda86a;" />
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:600; color:#d8d2c6; display:block; margin-bottom:8px;">Unternehmen</label>
+            <input type="text" placeholder="Dein Unternehmen" style="width:100%; box-sizing:border-box; background:#161310; border:1px solid #2b2620; border-radius:10px; padding:13px 16px; color:#f5f1ea; font-size:15px; outline:none;" style-focus="border-color:#cda86a;" />
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:600; color:#d8d2c6; display:block; margin-bottom:8px;">E-Mail</label>
+            <input type="email" placeholder="deine@email.de" required="{{ true }}" style="width:100%; box-sizing:border-box; background:#161310; border:1px solid #2b2620; border-radius:10px; padding:13px 16px; color:#f5f1ea; font-size:15px; outline:none;" style-focus="border-color:#cda86a;" />
+          </div>
+          <div>
+            <label style="font-size:13px; font-weight:600; color:#d8d2c6; display:block; margin-bottom:8px;">Worum geht's?</label>
+            <textarea placeholder="Erzähl uns kurz von deinem Projekt" rows="4" style="width:100%; box-sizing:border-box; background:#161310; border:1px solid #2b2620; border-radius:10px; padding:13px 16px; color:#f5f1ea; font-size:15px; outline:none; resize:vertical; font-family:'Manrope',sans-serif;" style-focus="border-color:#cda86a;"></textarea>
+          </div>
+          <button type="submit" style="background:#cda86a; color:#161310; border:none; padding:16px; border-radius:100px; font-size:16px; font-weight:700; cursor:pointer; margin-top:8px;" style-hover="background:#e3c48c;">{{ ctaLabel }}</button>
+        </sc-if>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="padding:48px 64px; border-top:1px solid #2b2620; display:flex; align-items:center; justify-content:space-between;">
+    <div style="font-family:'Bricolage Grotesque',sans-serif; font-size:18px; font-weight:700;">Feelmakers</div>
+    <div style="font-size:14px; color:#a89f92;">© 2026 Feelmakers. Alle Rechte vorbehalten.</div>
+    <div style="display:flex; gap:24px;">
+      <a href="#" style="font-size:14px; color:#a89f92;" style-hover="color:#cda86a;">Impressum</a>
+      <a href="#" style="font-size:14px; color:#a89f92;" style-hover="color:#cda86a;">Datenschutz</a>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;ctaLabel&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Erstgespräch buchen&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Inhalt&quot; },
+  &quot;heroLayout&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;centered&quot;, &quot;options&quot;: [&quot;centered&quot;, &quot;split&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Layout&quot; },
+  &quot;showPricing&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Layout&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    openFaq: 0,
+    formSubmitted: false,
+  };
+
+  toggleFaq(i) {
+    this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i }));
+  }
+
+  handleSubmit(e) {
+    e.preventDefault();
+    this.setState({ formSubmitted: true });
+  }
+
+  componentDidMount() {
+    this._parallax = [];
+    this._reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this._reduced) return;
+    this.initLenis();
+    this.scan();
+    this._t1 = setTimeout(() => this.scan(), 250);
+    this._t2 = setTimeout(() => this.scan(), 900);
+  }
+
+  componentDidUpdate() { if (!this._reduced) this.scan(); }
+
+  componentWillUnmount() {
+    clearTimeout(this._t1); clearTimeout(this._t2);
+    cancelAnimationFrame(this._raf);
+    if (this._io) this._io.disconnect();
+    if (this._onHash) document.removeEventListener('click', this._onHash, true);
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._lenis) this._lenis.destroy();
+  }
+
+  initLenis() {
+    const boot = () => {
+      if (!window.Lenis || this._lenis) return;
+      const lenis = new window.Lenis({
+        lerp: 0.085,
+        wheelMultiplier: 1,
+        smoothWheel: true,
+        touchMultiplier: 1.6,
+      });
+      this._lenis = lenis;
+      const raf = (t) => { lenis.raf(t); this._raf = requestAnimationFrame(raf); };
+      this._raf = requestAnimationFrame(raf);
+      lenis.on('scroll', () => this.parallax());
+
+      this._onHash = (e) => {
+        const a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const sel = a.getAttribute('href');
+        if (!sel || sel.length < 2) return;
+        const el = document.querySelector(sel);
+        if (!el) return;
+        e.preventDefault();
+        lenis.scrollTo(el, { offset: -80, duration: 1.5 });
+      };
+      document.addEventListener('click', this._onHash, true);
+    };
+
+    if (window.Lenis) return boot();
+    let s = document.querySelector('script[data-lenis]');
+    if (!s) {
+      s = document.createElement('script');
+      s.dataset.lenis = '1';
+      s.src = 'https://unpkg.com/lenis@1.1.20/dist/lenis.min.js';
+      document.head.appendChild(s);
+    }
+    s.addEventListener('load', boot);
+
+    // parallax still runs without Lenis
+    this._onScroll = () => {
+      if (this._pending) return;
+      this._pending = true;
+      requestAnimationFrame(() => { this._pending = false; this.parallax(); });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+
+  scan() {
+    const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    if (!this._io) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const el = en.target;
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          this._io.unobserve(el);
+          setTimeout(() => { el.style.willChange = 'auto'; }, 1600);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+    }
+
+    const prep = (el, delay, kind) => {
+      if (!el || el.__anim) return;
+      el.__anim = true;
+      el.style.opacity = '0';
+      el.style.transform = kind === 'media'
+        ? 'translate3d(0,48px,0) scale(0.975)'
+        : 'translate3d(0,32px,0)';
+      el.style.transition =
+        'opacity 1.05s ' + EASE + ' ' + delay + 'ms, transform 1.15s ' + EASE + ' ' + delay + 'ms';
+      el.style.willChange = 'opacity, transform';
+      this._io.observe(el);
+    };
+
+    document.querySelectorAll('[data-anim]').forEach((el) => prep(el, 0, el.getAttribute('data-anim')));
+    document.querySelectorAll('[data-anim-group]').forEach((g) => {
+      Array.prototype.forEach.call(g.children, (el, i) => prep(el, i * 85, 'up'));
+    });
+
+    document.querySelectorAll('video[data-parallax]').forEach((v) => {
+      if (v.__kicked) return;
+      v.__kicked = true;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute('muted', '');
+      const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+      go();
+      v.addEventListener('canplay', go, { once: true });
+      v.addEventListener('loadeddata', go, { once: true });
+    });
+
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+      if (el.__px) return;
+      el.__px = true;
+      el.style.willChange = 'transform';
+      this._parallax.push(el);
+    });
+    this.parallax();
+  }
+
+  parallax() {
+    if (!this._parallax || !this._parallax.length) return;
+    const vh = window.innerHeight;
+    for (const el of this._parallax) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > vh + 240) continue;
+      const p = (r.top + r.height / 2 - vh / 2) / vh;
+      const shift = Math.max(-1, Math.min(1, p)) * -Math.min(30, r.height * 0.075);
+      el.style.transform = 'translate3d(0,' + shift.toFixed(2) + 'px,0) scale(1.14)';
+    }
+  }
+
+  renderVals() {
+    const heroLayout = this.props.heroLayout ?? 'centered';
+    const ctaLabel = this.props.ctaLabel ?? 'Erstgespräch buchen';
+    const showPricing = this.props.showPricing ?? true;
+
+    const leistungen = [
+      { icon: '◆', title: 'Websites', desc: 'Individuell konzipierte, schnelle Websites, die deine Marke ernst nehmen — von der Konzeption bis zum Launch.' },
+      { icon: '✺', title: 'KI-Automationen', desc: 'Wiederkehrende Abläufe in Vertrieb, Support und Verwaltung automatisiert — spart Zeit, ohne die persönliche Note zu verlieren.' },
+      { icon: '↻', title: 'Betreuung', desc: 'Laufende Weiterentwicklung, Wartung und Optimierung, damit dein digitaler Auftritt mit deinem Unternehmen mitwächst.' },
+    ];
+
+    const stats = [
+      { value: '40+', label: 'Projekte realisiert' },
+      { value: '6', label: 'Jahre Erfahrung' },
+      { value: '98%', label: 'Weiterempfehlung' },
+    ];
+
+    const pricingTiers = [
+      {
+        name: 'Starter', desc: 'Für den professionellen Einstieg.', price: 'ab 2.900 €', priceNote: 'einmalig',
+        features: ['Website bis 5 Seiten', 'Responsives Design', 'Grundlegendes SEO-Setup', '30 Tage Support'],
+        featured: false, bg: '#1c1815', border: '#2b2620', ctaBg: 'transparent', ctaColor: '#f5f1ea', ctaBorder: '#3a332b',
+      },
+      {
+        name: 'Wachstum', desc: 'Website plus erste Automationen.', price: 'ab 6.900 €', priceNote: 'einmalig',
+        features: ['Alles aus Starter', 'Individuelles Design-System', '1-2 KI-Automationen', '90 Tage Support', 'Quartalsweise Optimierung'],
+        featured: true, bg: 'rgba(205,168,106,0.08)', border: '#cda86a', ctaBg: '#cda86a', ctaColor: '#161310', ctaBorder: '#cda86a',
+      },
+      {
+        name: 'Enterprise', desc: 'Für komplexe Anforderungen.', price: 'individuell', priceNote: '',
+        features: ['Alles aus Wachstum', 'Mehrere Automationsstrecken', 'Systemintegrationen', 'Dedizierter Ansprechpartner'],
+        featured: false, bg: '#1c1815', border: '#2b2620', ctaBg: 'transparent', ctaColor: '#f5f1ea', ctaBorder: '#3a332b',
+      },
+    ];
+
+    const faqData = [
+      { question: 'Wie lange dauert ein typisches Projekt?', answer: 'Eine Website ist je nach Umfang in 3-6 Wochen live. KI-Automationen kommen abhängig von der Komplexität nach 2-4 Wochen dazu. Im Erstgespräch bekommst du einen konkreten Zeitplan.' },
+      { question: 'Arbeitet ihr auch mit sehr kleinen Unternehmen?', answer: 'Ja — genau dafür gibt es uns. Unsere Pakete sind bewusst so gestaltet, dass sie auch für KMU mit begrenztem Budget realistisch bleiben.' },
+      { question: 'Was passiert nach dem Launch?', answer: 'Jedes Projekt beinhaltet eine Support-Phase. Danach kannst du flexibel weiterbetreuen lassen — monatlich kündbar, ohne Mindestlaufzeit.' },
+      { question: 'Brauche ich schon eine klare Vorstellung meines Projekts?', answer: 'Nein. Die meisten Kunden kommen mit einer groben Idee. Im Erstgespräch klären wir gemeinsam Ziel, Umfang und Budget.' },
+      { question: 'Was kostet das Erstgespräch?', answer: 'Nichts. 30 Minuten, unverbindlich, ohne Verkaufsdruck.' },
+    ].map((item, i) => ({
+      ...item,
+      isOpen: this.state.openFaq === i,
+      marker: this.state.openFaq === i ? '−' : '+',
+      toggle: () => this.toggleFaq(i),
+    }));
+
+    return {
+      ctaLabel,
+      showPricing,
+      isHeroCentered: heroLayout === 'centered',
+      isHeroSplit: heroLayout === 'split',
+      leistungen, stats, pricingTiers,
+      faqItems: faqData,
+      formSubmitted: this.state.formSubmitted,
+      formNotSubmitted: !this.state.formSubmitted,
+      handleSubmit: (e) => this.handleSubmit(e),
+    };
+  }
+}
+
+</script>
+</body>
+</html>
